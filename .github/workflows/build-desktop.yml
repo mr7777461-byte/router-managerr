@@ -1,0 +1,26 @@
+name: Build Desktop
+on:
+  workflow_dispatch: {}
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        shell: pwsh
+        run: Expand-Archive -Path RouterManager-Desktop.zip -DestinationPath work
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: gradle -p work/RouterManager/desktop packageMsi packageExe createDistributable --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RouterManager-Windows
+          path: |
+            work/RouterManager/desktop/build/compose/binaries/main/msi/*.msi
+            work/RouterManager/desktop/build/compose/binaries/main/exe/*.exe
+            work/RouterManager/desktop/build/compose/binaries/main/app/**
