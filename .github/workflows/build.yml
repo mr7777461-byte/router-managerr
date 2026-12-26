@@ -15,6 +15,13 @@ jobs:
       - name: Unzip Project
         run: unzip -qo RouterManager.zip -x "__MACOSX/*"
 
+      - name: Switch C++ Standard to C++20 for Node 24
+        working-directory: RouterManager
+        run: |
+          sed -i 's/c++17/c++20/g' app/build.gradle.kts
+          sed -i 's/CXX_STANDARD 17/CXX_STANDARD 20/g' app/src/main/cpp/CMakeLists.txt
+          sed -i 's/c++17/c++20/g' app/src/main/cpp/CMakeLists.txt
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
